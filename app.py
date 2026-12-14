@@ -16,14 +16,13 @@ from litmind.text_io import read_file, read_upload
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = {"Dracula": ROOT / "data/samples/Dracula.txt",
-           "Sherlock Holmes (Adventures)": ROOT / "data/samples/Sherlock_Holmes.txt"}
+            "Sherlock Holmes (Adventures)": ROOT / "data/samples/Sherlock_Holmes.txt"}
 
 st.set_page_config(page_title="LitMind", page_icon="📚", layout="wide")
 st.title("📚 LitMind ")
 st.caption("Characters & aliases · relationships · Gemini summary & genre · taste match")
 
 
-# ------------------------------------------------------------------ caching
 @st.cache_resource(show_spinner="Loading spaCy model…")
 def get_nlp(model: str):
     return chars_mod.load_nlp(model)
@@ -242,9 +241,6 @@ with tab_e:
             try:
                 progress = st.progress(0, text="Preparing book text...")
                 status = st.empty()
-
-                # Use a bounded sample to avoid sending an entire novel
-                # in one expensive request.
                 sampled_text = text[:30000]
 
                 status.info("Step 1/3: Generating AI reference candidates...")
@@ -264,8 +260,6 @@ with tab_e:
                     get_nlp(spacy_model),
                     min_mentions=1
                 )
-
-                # Normalise names for conservative exact/alias matching.
                 import re
 
                 def norm_name(value):

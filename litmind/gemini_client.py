@@ -103,7 +103,7 @@ class BookReport:
     analysis: BookAnalysis
     model: str
     calls: int
-    mode: str                      # "single" or "map-reduce"
+    mode: str                  
 
 
 # --------------------------------------------------------------------------- #
