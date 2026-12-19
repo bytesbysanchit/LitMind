@@ -11,7 +11,6 @@ from pathlib import Path
 _GUTENBERG_START = re.compile(r"\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG[^\n]*\n", re.I)
 _GUTENBERG_END = re.compile(r"\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG", re.I)
 
-
 def read_file(path: str | Path) -> str:
     """Read .txt or .pdf and return cleaned text."""
     path = Path(path)
