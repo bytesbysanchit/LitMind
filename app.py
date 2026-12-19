@@ -74,6 +74,7 @@ tab_c, tab_s, tab_e, tab_t = st.tabs([
     "Taste match"
 ])
 
+
 # ------------------------------------------------------------------ tab 1
 with tab_c:
     if text:
@@ -145,6 +146,7 @@ with tab_c:
                             st.write("› " + e)
             else:
                 st.write("No pairs met the minimum co-occurrence.")
+
 
 # ------------------------------------------------------------------ tab 2
 with tab_s:
