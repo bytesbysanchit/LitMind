@@ -17,12 +17,10 @@ def read_file(path: str | Path) -> str:
     data = path.read_bytes()
     return read_upload(path.name, data)
 
-
 def read_upload(name: str, data: bytes) -> str:
     """Same as read_file but for an in-memory upload (e.g. Streamlit)."""
     raw = _read_pdf(data) if name.lower().endswith(".pdf") else _decode(data)
     return clean_text(raw)
-
 
 def _decode(data: bytes) -> str:
     for enc in ("utf-8-sig", "utf-8", "cp1252", "latin-1"):
@@ -31,7 +29,6 @@ def _decode(data: bytes) -> str:
         except UnicodeDecodeError:
             continue
     return data.decode("utf-8", errors="replace")
-
 
 def _read_pdf(data: bytes) -> str:
     try:
@@ -49,7 +46,6 @@ def _read_pdf(data: bytes) -> str:
             "Run OCR first, or upload a .txt version."
         )
     return text
-
 
 def clean_text(raw: str) -> str:
     text = raw.replace("\r\n", "\n").replace("\r", "\n").replace("\u00a0", " ")
