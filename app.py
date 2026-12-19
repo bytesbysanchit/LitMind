@@ -22,16 +22,13 @@ st.set_page_config(page_title="LitMind", page_icon="📚", layout="wide")
 st.title("📚 LitMind ")
 st.caption("Characters & aliases · relationships · Gemini summary & genre · taste match")
 
-
 @st.cache_resource(show_spinner="Loading spaCy model…")
 def get_nlp(model: str):
     return chars_mod.load_nlp(model)
 
-
 @st.cache_data(show_spinner="Reading book catalogue…")
 def get_catalog(path: str):
     return load_books(path)
-
 
 def gemini(key: str, model: str) -> GeminiClient:
     return GeminiClient(api_key=key or None, model=model or None)
